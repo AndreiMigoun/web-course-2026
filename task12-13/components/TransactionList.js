@@ -27,7 +27,7 @@ export default function TransactionList({ transactions, onDelete }) {
                             {t.category_name.trim().charAt(0).toUpperCase() || '?'}
                         </div>
                         <div className="transaction__main">
-                            <span className="transaction__category">{t.category_name}</span>
+                            <Link className="transaction__category" href={`/transaction/${t.id}`}>{t.category_name}</Link>
                             <span className="transaction__meta">{meta}</span>
                         </div>
                         <div className="transaction__amount">{sign}{formatMoney(t.amount)}</div>

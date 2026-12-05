@@ -26,6 +26,10 @@ export class ApiClient {
         return this.#request(`/transactions${query}`);
     }
 
+    getTransaction(id) {
+        return this.#request(`/transactions/${id}`);
+    }
+
     createTransaction(data) {
         return this.#request('/transactions', { method: 'POST', body: data });
     }

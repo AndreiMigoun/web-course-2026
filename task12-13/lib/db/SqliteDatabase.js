@@ -1,10 +1,22 @@
 import Database from 'better-sqlite3';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+
+const SOURCE = path.join(process.cwd(), 'zen-money.db');
+
+function resolveFilename() {
+    if (!process.env.VERCEL) return SOURCE;
+
+    const target = path.join(os.tmpdir(), 'zen-money.db');
+    if (!fs.existsSync(target) && fs.existsSync(SOURCE)) fs.copyFileSync(SOURCE, target);
+    return target;
+}
 
 export class SqliteDatabase {
     #db;
 
-    constructor(filename = path.join(process.cwd(), 'zen-money.db')) {
+    constructor(filename = resolveFilename()) {
         this.#db = new Database(filename);
     }
 

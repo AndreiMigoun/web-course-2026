@@ -20,16 +20,17 @@ const DEFAULT_CATEGORIES = [
     { name: 'Зарплата', type: 'income' }
 ];
 
+const INSERT_CATEGORY = 'INSERT INTO categories (name, type) VALUES (?, ?)';
+
 export async function initSchema(db) {
     await db.exec(SCHEMA);
 
     const { count } = await db.get('SELECT COUNT(*) AS count FROM categories');
     if (count > 0) return;
 
-    const insertSql = 'INSERT INTO categories (name, type) VALUES (?, ?)';
     await db.batch(
         DEFAULT_CATEGORIES.map(({ name, type }) => ({
-            sql: insertSql,
+            sql: INSERT_CATEGORY,
             params: [name, type],
         }))
     );

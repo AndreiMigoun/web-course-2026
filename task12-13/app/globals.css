@@ -396,3 +396,14 @@ a.btn { display: inline-block; }
 .card__divider { margin: 24px 0; border: 0; border-top: 1px solid var(--line); }
 
 .message { position: fixed; z-index: 100; }
+
+.details { display: grid; gap: 14px; margin: 0 0 24px; }
+.details > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+.details dt { color: var(--muted); }
+.details dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }

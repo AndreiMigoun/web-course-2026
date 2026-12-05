@@ -13,13 +13,7 @@ export default function EditPage() {
     const [error, setError] = useState('');
 
     useEffect(() => {
-        api.getTransactions()
-            .then((list) => {
-                const found = list.find((t) => t.id === Number(id));
-                if (found) setTransaction(found);
-                else setError('Операция не найдена');
-            })
-            .catch((err) => setError(err.message));
+        api.getTransaction(id).then(setTransaction).catch((err) => setError(err.message));
     }, [api, id]);
 
     if (error) {

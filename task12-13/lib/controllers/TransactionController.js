@@ -14,20 +14,27 @@ export class TransactionController {
         return NextResponse.json(await this.transactionModel.findAll(filters));
     };
 
+    getOne = async (request, { params }) => {
+        const id = parseId((await params).id);
+        const transaction = await this.transactionModel.findById(id);
+        if (!transaction) throw new NotFoundError(`Операция с id=${id} не найдена`);
+        return NextResponse.json(transaction);
+    };
+
     create = async (request) => {
         const data = await this.#validatedBody(request);
         return NextResponse.json(await this.transactionModel.create(data), { status: 201 });
     };
 
-    update = async (request, context) => {
-        const id = parseId((await context.params).id);
+    update = async (request, { params }) => {
+        const id = parseId((await params).id);
         await this.#ensureExists(id);
         const data = await this.#validatedBody(request);
         return NextResponse.json(await this.transactionModel.update(id, data));
     };
 
-    remove = async (request, context) => {
-        const id = parseId((await context.params).id);
+    remove = async (request, { params }) => {
+        const id = parseId((await params).id);
         if (!(await this.transactionModel.remove(id))) {
             throw new NotFoundError(`Операция с id=${id} не найдена`);
         }
