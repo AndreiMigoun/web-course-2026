@@ -1,4 +1,4 @@
-const CODE_LENGTH = 6;
+const CODE_LENGTH = 4;
 const MIN_ROWS = 6;
 
 const state = {
@@ -213,7 +213,7 @@ function validateGuess(value) {
     if (str.length !== CODE_LENGTH) {
         return { valid: false, message: 'Введите 4 цифры' };
     }
-    if (!/^[0-9]{6}$/.test(str)) {
+    if (!/^[0-9]{4}$/.test(str)) {
         return { valid: false, message: 'Допустимы только цифры (без букв и символов)' };
     }
     if (new Set(str).size !== CODE_LENGTH) {
@@ -256,7 +256,7 @@ function handleCheck() {
     errorMessage = '';
     inputEl.value = '';
 
-    if (4 <= bulls ) {
+    if (bulls === CODE_LENGTH) {
         state.isGameOver = true;
     }
 

@@ -1,0 +1,62 @@
+<div class="app">
+  <h1 class="title">Быки и коровы</h1>
+
+  <div class="counter">Попыток: {{ game.attempts }}</div>
+
+  <div class="grid" aria-label="Сетка попыток">
+    <div class="row" *ngFor="let row of rows; let r = index">
+      <div class="tile" *ngFor="let tile of row" [ngClass]="tile.cls">{{ tile.char }}</div>
+    </div>
+  </div>
+
+  <p class="error" role="alert">{{ error }}</p>
+
+  <div class="win" *ngIf="game.isOver">{{ winText }}</div>
+
+  <form class="form" autocomplete="off" (ngSubmit)="onSubmit()">
+    <input
+      class="input"
+      name="guess"
+      type="text"
+      inputmode="numeric"
+      [attr.maxlength]="codeLength"
+      [placeholder]="codeLength + ' разные цифры'"
+      aria-label="Ваша попытка"
+      [(ngModel)]="guess"
+      (ngModelChange)="onInput()"
+      [disabled]="game.isOver"
+    />
+    <button class="btn btn-primary" type="submit" [disabled]="game.isOver">Проверить</button>
+  </form>
+
+  <div class="keypad" aria-label="Экранная клавиатура">
+    <button
+      *ngFor="let key of keys"
+      type="button"
+      class="key"
+      [ngClass]="game.keyStatuses[key] ?? ''"
+      [disabled]="game.isOver"
+      (click)="onKey(key)"
+    >{{ key }}</button>
+    <button type="button" class="key wide" [disabled]="game.isOver" (click)="onSubmit()">Enter</button>
+    <button type="button" class="key wide" [disabled]="game.isOver" (click)="onBackspace()">⌫</button>
+  </div>
+
+  <button class="btn btn-secondary" type="button" (click)="newGame()">Новая игра</button>
+
+  <div class="legend">
+    <span><i class="dot bull"></i> бык — цифра на своём месте</span>
+    <span><i class="dot cow"></i> корова — цифра есть, но не тут</span>
+    <span><i class="dot miss"></i> такой цифры нет</span>
+  </div>
+
+  <section class="history-block">
+    <h2 class="history-title">История попыток</h2>
+    <ol class="history">
+      <li class="history-empty" *ngIf="game.history.length === 0">Пока нет попыток</li>
+      <li *ngFor="let item of game.history" [class.win-line]="item.bulls === codeLength">
+        {{ item.guess }} -> {{ formatResult(item.bulls, item.cows) }}
+      </li>
+    </ol>
+  </section>
+</div>
