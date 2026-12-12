@@ -1,5 +1,3 @@
-// MODEL: данные и правила игры. Чистый TypeScript без Angular и без DOM.
-
 export const CODE_LENGTH = 4;
 export const MIN_ROWS = 6;
 
@@ -51,7 +49,6 @@ export function countBullsAndCows(hiddenCode: string, guess: string): { bulls: n
   return { bulls, cows };
 }
 
-/** Статус каждой цифры попытки: бык, корова или «такой цифры нет». */
 export function getTileStatuses(hiddenCode: string, guess: string): TileStatus[] {
   return Array.from({ length: CODE_LENGTH }, (_, i) => {
     if (hiddenCode[i] === guess[i]) return 'bull';

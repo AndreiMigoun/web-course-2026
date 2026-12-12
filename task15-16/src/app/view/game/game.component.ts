@@ -16,7 +16,6 @@ interface Tile {
   styleUrl: './game.component.css',
 })
 export class GameComponent {
-  // Состояние самого представления: что набрано в поле и текст ошибки.
   guess = '';
   error = '';
 
@@ -24,7 +23,6 @@ export class GameComponent {
   readonly keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
   readonly formatResult = formatResult;
 
-  // Сервис внедряется через конструктор (DI).
   constructor(protected readonly game: GameService) {}
 
   get winText(): string {
@@ -32,7 +30,6 @@ export class GameComponent {
     return `Победа! Угадано за ${n} ${pluralize(n, 'попытку', 'попытки', 'попыток')}`;
   }
 
-  /** Строки сетки: прошлые попытки, строка ввода и пустые строки до MIN_ROWS. */
   get rows(): Tile[][] {
     const rows: Tile[][] = this.game.history.map((item) => {
       const statuses = this.game.statusesOf(item.guess);

@@ -48,7 +48,6 @@ export class GameService {
     return getTileStatuses(this.hiddenCode, guess);
   }
 
-  /** Лучший известный статус для каждой цифры (для подсветки экранной клавиатуры). */
   get keyStatuses(): Record<string, TileStatus> {
     const priority: TileStatus[] = ['miss', 'cow', 'bull'];
     const best: Record<string, TileStatus> = {};
